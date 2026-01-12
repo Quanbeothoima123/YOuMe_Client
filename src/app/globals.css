@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* --------------------------------------------------------- */
+/* 1. KHAI BÁO FONT (Font Face)                              */
+/* --------------------------------------------------------- */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------- */
+/* 2. CẤU HÌNH THEME (Tailwind v4)                           */
+/* --------------------------------------------------------- */
+@theme {
+  /* Font family: Đưa "Be Vietnam Pro" lên đầu tiên để ưu tiên sử dụng */
+  --font-family-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* Custom colors - Simple and modern (Giữ nguyên code cũ của bạn) */
+  --color-gray-900: #111827;
+  --color-gray-800: #1f2937;
+  --color-gray-700: #374151;
+  --color-gray-600: #4b5563;
+  --color-gray-500: #6b7280;
+  --color-gray-400: #9ca3af;
+  --color-gray-300: #d1d5db;
+  --color-gray-200: #e5e7eb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-50: #f9fafb;
+
+  /* Blue accent */
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+
+  /* Status colors */
+  --color-red-50: #fef2f2;
+  --color-red-200: #fecaca;
+  --color-red-600: #dc2626;
+  --color-green-50: #f0fdf4;
+  --color-green-200: #bbf7d0;
+  --color-green-600: #16a34a;
+}
+
+/* --------------------------------------------------------- */
+/* 3. ÁP DỤNG TOÀN CỤC                                       */
+/* --------------------------------------------------------- */
+body {
+  /* Sử dụng biến font đã khai báo trong theme ở trên */
+  font-family: var(--font-family-sans);
+  font-weight: 400; /* Mặc định dùng Regular */
+  -webkit-font-smoothing: antialiased; /* Giúp chữ trông sắc nét hơn trên Mac/iOS */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Toast animation */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
 }
